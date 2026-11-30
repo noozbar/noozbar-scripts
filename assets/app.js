@@ -399,6 +399,7 @@ function texteBrut(s){
 // =========================================================================
 function renderBloc(b, ctx){
   if(b && b.langue && b.langue!==LANG) return '';
+  if(b && b.scripts && activeScript && !b.scripts.includes(activeScript)) return '';
   const c = couleurCSS(b);
   const col = c.named ? 'col-'+c.named : '';
   const fond = fondRgba(b.fondCouleur, b.fondOpacite);
