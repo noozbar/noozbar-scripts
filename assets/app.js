@@ -457,6 +457,13 @@ function renderBloc(b, ctx){
         <div class="fsol"><span class="lb">Solution</span>${touches(b.solution)}${media}</div></div>`;
       break;
     }
+    case 'tableau':{
+      // Tableau : b.colonne = en-tetes separes par |, b.contenu = une ligne par rangee, cellules separees par |
+      const th=(b.colonne||'').split('|').map(x=>x.trim());
+      const rows=(b.contenu||'').split('\n').filter(l=>l.trim()).map(l=>'<tr>'+l.split('|').map((c,i)=>`<td data-l="${esc(th[i]||'')}">${touches(c.trim())}</td>`).join('')+'</tr>').join('');
+      html = `<div class="b-table"><table><thead><tr>${th.map(x=>`<th>${touches(x)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+      break;
+    }
     case 'touches':{
       const ks = (b.contenu||'').split('|').map(k=>keyHTML(esc(k.trim()))).join(' ');
       html = `<div class="b-keys">${ks}${media}</div>`;
